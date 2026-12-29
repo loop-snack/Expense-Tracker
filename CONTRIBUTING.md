@@ -1,8 +1,7 @@
-﻿# Contributing to Expense Tracker
+﻿# Expense Tracker - Contribution Guidelines
 
-1. Keep expense calculations reusable.
-2. Validate transaction amounts.
-3. Add tests for new functionality.
-4. Follow consistent JavaScript formatting.
-5. Run npm test before committing.
-6. Document changes to expense calculations.
+1. Keep financial calculations accurate.
+2. Validate expense inputs.
+3. Use meaningful commit messages.
+4. Test calculation changes.
+5. Update documentation when adding features.
