@@ -187,3 +187,10 @@ function exportBackup() {
     link.click();
     URL.revokeObjectURL(link.href);
 }
+
+// Calculate total expenses from transaction records
+function calculateExpenseTotal(records) {
+    return records
+        .filter(item => Number(item.amount) > 0)
+        .reduce((total, item) => total + Number(item.amount), 0);
+}
