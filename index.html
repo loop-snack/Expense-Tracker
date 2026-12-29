@@ -1,18 +1,82 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>My Expense Tracker</h1>
+        <p>Track your money. Manage your expenses.</p>
+    </header>
 
-<section class="summary">
-    <h2>Total Expenses</h2>
-    <h3 id="balance">₹0</h3>
-    <p>Total Transactions: <span id="count">0</span></p>
-    <p>Highest Expense: <span id="highest">₹0</span></p>
-    <p>This Month: <span id="monthly">₹0</span></p>
-</section>
+    <main>
+        <section class="dashboard">
+            <div class="card">
+                <h3>Total Expenses</h3>
+                <h2 id="balance">₹0</h2>
+            </div>
+            <div class="card">
+                <h3>Total Transactions</h3>
+                <h2 id="count">0</h2>
+            </div>
+            <div class="card">
+                <h3>Highest Expense</h3>
+                <h2 id="highest">₹0</h2>
+            </div>
+            <div class="card">
+                <h3>This Month</h3>
+                <h2 id="monthly">₹0</h2>
+            </div>
+        </section>
 
-<section>
-    <h2>Category Summary</h2>
-    <ul id="categories"></ul>
-</section>
+        <section class="panel">
+            <h2>Add New Expense</h2>
+            <form id="expense-form">
+                <input id="expense-name" type="text" placeholder="Expense name" required>
+                <input id="expense-amount" type="number" placeholder="Amount in ₹" min="1" step="0.01" required>
+                <select id="expense-category" required>
+                    <option value="">Select category</option>
+                    <option>Food</option>
+                    <option>Travel</option>
+                    <option>Shopping</option>
+                    <option>Education</option>
+                    <option>Bills</option>
+                    <option>Other</option>
+                </select>
+                <input id="expense-date" type="date" required>
+                <button type="submit">Add Expense</button>
+            </form>
+        </section>
 
-<section>
-    <h2>Sort Expenses</h2>
-    <button id="sort">Sort by Amount (High to Low)</button>
-</section>
+        <section class="panel">
+            <h2>Expense History</h2>
+            <div class="filters">
+                <input id="search" type="search" placeholder="Search expenses...">
+                <select id="filter-category">
+                    <option value="All">All Categories</option>
+                    <option>Food</option>
+                    <option>Travel</option>
+                    <option>Shopping</option>
+                    <option>Education</option>
+                    <option>Bills</option>
+                    <option>Other</option>
+                </select>
+                <button id="sort" type="button">Sort: Highest First</button>
+            </div>
+            <ul id="expenses"></ul>
+            <button id="clear-all" class="danger" type="button">Clear All Expenses</button>
+        </section>
+
+        <section class="panel">
+            <h2>Category Summary</h2>
+            <ul id="categories"></ul>
+        </section>
+    </main>
+
+    <footer>Expense Tracker | Personal Finance Manager</footer>
+    <script src="script.js"></script>
+</body>
+</html>
