@@ -336,3 +336,19 @@ function validateExpense(expense) {
 
     return errors;
 }
+function sortExpensesByDate(expenses, newestFirst = true) {
+    return [...expenses].sort((a, b) =>
+        newestFirst
+            ? new Date(b.date) - new Date(a.date)
+            : new Date(a.date) - new Date(b.date)
+    );
+}
+
+function getExpensesByCategory(expenses, category) {
+    return expenses.filter(e => e.category === category);
+}
+
+function getExpenseTotalForCategory(expenses, category) {
+    return getExpensesByCategory(expenses, category)
+        .reduce((total, expense) => total + Number(expense.amount || 0), 0);
+}
