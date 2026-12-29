@@ -270,3 +270,20 @@ function getExpensesByKeyword(expenses, keyword) {
             .includes(query)
     );
 }
+function isValidExpenseDate(date) {
+    return !Number.isNaN(new Date(date).getTime());
+}
+
+function getExpensesByYear(expenses, year) {
+    return expenses.filter(e =>
+        new Date(e.date).getFullYear() === year
+    );
+}
+
+function getExpensesByMonth(expenses, month, year) {
+    return expenses.filter(e => {
+        const date = new Date(e.date);
+        return date.getMonth() === month &&
+            date.getFullYear() === year;
+    });
+}
