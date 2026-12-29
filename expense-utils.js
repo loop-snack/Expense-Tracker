@@ -239,3 +239,34 @@ function getCategoryAverage(expenses, category) {
         calculateTotalExpenses(filtered) / filtered.length
     ).toFixed(2));
 }
+function getBudgetHealth(expenses, budget) {
+    const spent = calculateTotalExpenses(expenses);
+    const percentage = Number(budget) > 0
+        ? spent / Number(budget) * 100
+        : 0;
+
+    return {
+        spent,
+        remaining: Number(budget) - spent,
+        percentage: Number(percentage.toFixed(2)),
+        exceeded: spent > Number(budget)
+    };
+}
+
+function getTopExpenses(expenses, limit = 5) {
+    return [...expenses]
+        .sort((a, b) => Number(b.amount) - Number(a.amount))
+        .slice(0, limit);
+}
+
+function getExpensesByKeyword(expenses, keyword) {
+    const query = keyword.toLowerCase();
+
+    return expenses.filter(e =>
+        [e.title, e.category, e.description]
+            .filter(Boolean)
+            .join(" ")
+            .toLowerCase()
+            .includes(query)
+    );
+}
