@@ -287,3 +287,26 @@ function getExpensesByMonth(expenses, month, year) {
             date.getFullYear() === year;
     });
 }
+function getUniqueExpenseCategories(expenses) {
+    return [...new Set(expenses.map(e => e.category).filter(Boolean))];
+}
+
+function getExpensesByDescription(expenses, keyword) {
+    const query = keyword.toLowerCase();
+
+    return expenses.filter(e =>
+        [e.title, e.description, e.category]
+            .filter(Boolean)
+            .join(" ")
+            .toLowerCase()
+            .includes(query)
+    );
+}
+
+function getExpensesAboveAverage(expenses) {
+    if (!expenses.length) return [];
+
+    const average = getAverageExpense(expenses);
+
+    return expenses.filter(e => Number(e.amount) > average);
+}
