@@ -185,3 +185,33 @@ function getExpensePercentage(expense, expenses) {
         ? Number((Number(expense.amount) / total * 100).toFixed(2))
         : 0;
 }
+function getMonthlyAverage(expenses) {
+    if (!expenses.length) return 0;
+
+    const months = new Set(expenses.map(e => {
+        const d = new Date(e.date);
+        return `${d.getFullYear()}-${d.getMonth()}`;
+    }));
+
+    return Number((
+        calculateTotalExpenses(expenses) / months.size
+    ).toFixed(2));
+}
+
+function getCategoryWithHighestSpending(expenses) {
+    const totals = calculateCategoryExpenses(expenses);
+    const entries = Object.entries(totals);
+
+    if (!entries.length) return null;
+
+    return entries.sort((a, b) => b[1] - a[1])[0];
+}
+
+function getExpenseReport(expenses) {
+    return {
+        total: calculateTotalExpenses(expenses),
+        count: expenses.length,
+        average: getAverageExpense(expenses),
+        categories: calculateCategoryExpenses(expenses)
+    };
+}
