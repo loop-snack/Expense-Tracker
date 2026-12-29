@@ -34,3 +34,36 @@ function getExpenseStatistics(expenses) {
         highestExpense: getHighestExpense(expenses)
     };
 }
+function calculateRemainingBudget(budget, expenses) {
+    return Number(budget) - calculateTotalExpenses(expenses);
+}
+
+function getBudgetStatus(budget, expenses) {
+    const spent = calculateTotalExpenses(expenses);
+    const remaining = Number(budget) - spent;
+
+    return {
+        budget: Number(budget),
+        spent,
+        remaining,
+        exceeded: remaining < 0
+    };
+}
+
+function getAverageExpense(expenses) {
+    if (!expenses.length) return 0;
+
+    return Number((calculateTotalExpenses(expenses) / expenses.length).toFixed(2));
+}
+
+function getSmallestExpense(expenses) {
+    if (!expenses.length) return null;
+
+    return expenses.reduce((smallest, expense) =>
+        Number(expense.amount) < Number(smallest.amount) ? expense : smallest
+    );
+}
+
+function getExpensesAboveAmount(expenses, amount) {
+    return expenses.filter(expense => Number(expense.amount) > amount);
+}
