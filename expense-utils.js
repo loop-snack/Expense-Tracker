@@ -310,3 +310,29 @@ function getExpensesAboveAverage(expenses) {
 
     return expenses.filter(e => Number(e.amount) > average);
 }
+function validateExpense(expense) {
+    const errors = [];
+
+    if (!expense || typeof expense !== "object") {
+        return ["Expense must be an object."];
+    }
+
+    if (!expense.title || !expense.title.trim()) {
+        errors.push("Expense title is required.");
+    }
+
+    if (!Number.isFinite(Number(expense.amount)) ||
+        Number(expense.amount) <= 0) {
+        errors.push("Amount must be greater than zero.");
+    }
+
+    if (!expense.category) {
+        errors.push("Category is required.");
+    }
+
+    if (expense.date && !isValidExpenseDate(expense.date)) {
+        errors.push("Expense date is invalid.");
+    }
+
+    return errors;
+}
