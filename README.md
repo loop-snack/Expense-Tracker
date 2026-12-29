@@ -26,3 +26,22 @@ A responsive personal expense management application built using HTML, CSS and J
 
 ## Data Storage
 Expense information is stored locally in the browser using LocalStorage.
+
+## Additional Project Details
+
+### Core Features
+- Add, edit and delete transactions.
+- Search and filter expenses.
+- Organise spending by category.
+- View monthly expense summaries.
+- Track total income and expenses.
+- Save transaction data locally.
+
+### Technologies
+- HTML5
+- CSS3
+- JavaScript
+- LocalStorage
+
+### Project Purpose
+This application helps users understand their spending habits and manage personal finances.
