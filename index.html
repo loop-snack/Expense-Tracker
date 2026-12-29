@@ -85,7 +85,17 @@
 <script src="budget-report.js"></script>
 <script src="monthly-analysis.js"></script>
 <script src="export.js"></script>
-<script src="budget.js"></script><script src="daily-summary.js"></script></body>
+<script src="budget.js"></script><script src="daily-summary.js"></script><section id="expenseExtraControls">
+    <h3>Expense Analysis</h3>
+    <label for="expenseCategoryFilter">Category:</label>
+    <select id="expenseCategoryFilter">
+        <option value="">All categories</option>
+    </select>
+    <button type="button" id="expenseExportButton">Export CSV</button>
+    <p id="expenseFilterMessage"></p>
+</section>
+</body>
 </html>
+
 
 
