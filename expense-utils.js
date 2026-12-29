@@ -93,3 +93,29 @@ function getLargestCategoryExpense(expenses) {
     if (!entries.length) return null;
     return entries.sort((a, b) => b[1] - a[1])[0];
 }
+function calculateDailyAverage(expenses) {
+    if (!expenses.length) return 0;
+    const total = calculateTotalExpenses(expenses);
+    const days = new Set(expenses.map(e =>
+        new Date(e.date).toDateString()
+    )).size;
+
+    return Number((total / Math.max(days, 1)).toFixed(2));
+}
+
+function getRecentExpenses(expenses, limit = 5) {
+    return [...expenses]
+        .sort((a, b) => new Date(b.date) - new Date(a.date))
+        .slice(0, limit);
+}
+
+function getExpenseCountByCategory(expenses) {
+    return expenses.reduce((result, expense) => {
+        result[expense.category] = (result[expense.category] || 0) + 1;
+        return result;
+    }, {});
+}
+
+function getExpensesWithinBudget(expenses, budget) {
+    return calculateTotalExpenses(expenses) <= Number(budget);
+}
