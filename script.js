@@ -176,3 +176,14 @@ document.getElementById("clear-all").addEventListener("click", () => {
 });
 
 render();
+
+// Export transactions as a JSON backup
+function exportBackup() {
+    const data = localStorage.getItem("expenses") || "[]";
+    const blob = new Blob([data], {type: "application/json"});
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "expense-backup.json";
+    link.click();
+    URL.revokeObjectURL(link.href);
+}
