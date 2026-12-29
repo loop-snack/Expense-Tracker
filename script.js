@@ -1,97 +1,43 @@
 
-let expenses = JSON.parse(localStorage.getItem("expenses")) || [];
-
-const nameInput = document.getElementById("expense-name");
-const amountInput = document.getElementById("expense-amount");
-const categoryInput = document.getElementById("expense-category");
-const dateInput = document.getElementById("expense-date");
-const searchInput = document.getElementById("search");
-const expenseList = document.getElementById("expenses");
-const balance = document.getElementById("balance");
-
-let editIndex = -1;
-
-function saveExpenses() {
-    localStorage.setItem("expenses", JSON.stringify(expenses));
-}
-
 function updateBalance() {
     const total = expenses.reduce((sum, item) => sum + item.amount, 0);
+
     balance.textContent = "₹" + total.toFixed(2);
-}
 
-function displayExpenses() {
-    expenseList.innerHTML = "";
+    document.getElementById("count").textContent = expenses.length;
 
-    expenses.forEach((expense, index) => {
-        if (!expense.name.toLowerCase().includes(searchInput.value.toLowerCase())) return;
+    const highest = expenses.length
+        ? Math.max(...expenses.map(item => item.amount))
+        : 0;
 
-        const li = document.createElement("li");
-        const details = document.createElement("span");
+    document.getElementById("highest").textContent = "₹" + highest;
 
-        details.textContent = `${expense.name} | ₹${expense.amount} | ${expense.category} | ${expense.date}`;
+    const currentMonth = new Date().toISOString().slice(0, 7);
 
-        const editButton = document.createElement("button");
-        editButton.textContent = "Edit";
+    const monthlyTotal = expenses
+        .filter(item => item.date.startsWith(currentMonth))
+        .reduce((sum, item) => sum + item.amount, 0);
 
-        editButton.onclick = () => {
-            nameInput.value = expense.name;
-            amountInput.value = expense.amount;
-            categoryInput.value = expense.category;
-            dateInput.value = expense.date;
-            editIndex = index;
-            document.getElementById("add-expense").textContent = "Update Expense";
-        };
+    document.getElementById("monthly").textContent = "₹" + monthlyTotal;
 
-        const deleteButton = document.createElement("button");
-        deleteButton.textContent = "Delete";
-        deleteButton.className = "delete-btn";
+    const categories = {};
 
-        deleteButton.onclick = () => {
-            expenses.splice(index, 1);
-            saveExpenses();
-            displayExpenses();
-        };
-
-        li.append(details, editButton, deleteButton);
-        expenseList.appendChild(li);
+    expenses.forEach(item => {
+        categories[item.category] = (categories[item.category] || 0) + item.amount;
     });
 
-    updateBalance();
+    const categoryList = document.getElementById("categories");
+    categoryList.innerHTML = "";
+
+    Object.entries(categories).forEach(([category, amount]) => {
+        const li = document.createElement("li");
+        li.textContent = `${category}: ₹${amount}`;
+        categoryList.appendChild(li);
+    });
 }
 
-document.getElementById("add-expense").onclick = () => {
-    const name = nameInput.value.trim();
-    const amount = Number(amountInput.value);
-
-    if (!name || !Number.isFinite(amount) || amount <= 0 || !dateInput.value) {
-        alert("Please enter valid expense details.");
-        return;
-    }
-
-    const expense = {
-        name,
-        amount,
-        category: categoryInput.value,
-        date: dateInput.value
-    };
-
-    if (editIndex === -1) {
-        expenses.push(expense);
-    } else {
-        expenses[editIndex] = expense;
-        editIndex = -1;
-    }
-
+document.getElementById("sort").addEventListener("click", () => {
+    expenses.sort((a, b) => b.amount - a.amount);
     saveExpenses();
     displayExpenses();
-
-    nameInput.value = "";
-    amountInput.value = "";
-    dateInput.value = "";
-    document.getElementById("add-expense").textContent = "Add Expense";
-};
-
-searchInput.addEventListener("input", displayExpenses);
-
-displayExpenses();
+});

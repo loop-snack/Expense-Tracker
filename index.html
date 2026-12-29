@@ -1,50 +1,18 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Expense Tracker</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-    <header>
-        <h1>My Expense Tracker</h1>
-        <p>Track your money, manage your expenses.</p>
-    </header>
+<section class="summary">
+    <h2>Total Expenses</h2>
+    <h3 id="balance">₹0</h3>
+    <p>Total Transactions: <span id="count">0</span></p>
+    <p>Highest Expense: <span id="highest">₹0</span></p>
+    <p>This Month: <span id="monthly">₹0</span></p>
+</section>
 
-    <main>
-        <section class="summary">
-            <h2>Total Expenses</h2>
-            <h3 id="balance">₹0</h3>
-        </section>
+<section>
+    <h2>Category Summary</h2>
+    <ul id="categories"></ul>
+</section>
 
-        <section class="expense-form">
-            <h2>Add New Expense</h2>
-            <input type="text" id="expense-name" placeholder="Expense name">
-            <input type="number" id="expense-amount" placeholder="Amount">
-            <select id="expense-category">
-                <option value="Food">Food</option>
-                <option value="Travel">Travel</option>
-                <option value="Education">Education</option>
-                <option value="Shopping">Shopping</option>
-                <option value="Other">Other</option>
-            </select>
-            <input type="date" id="expense-date">
-            <button id="add-expense">Add Expense</button>
-        </section>
-
-        <section>
-            <h2>Search Expenses</h2>
-            <input type="text" id="search" placeholder="Search by expense name">
-        </section>
-
-        <section class="expense-list">
-            <h2>Recent Expenses</h2>
-            <ul id="expenses"></ul>
-        </section>
-    </main>
-
-    <script src="script.js"></script>
-</body>
-</html>
+<section>
+    <h2>Sort Expenses</h2>
+    <button id="sort">Sort by Amount (High to Low)</button>
+</section>
