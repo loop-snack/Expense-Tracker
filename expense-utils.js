@@ -144,3 +144,25 @@ function getExpenseRange(expenses) {
 function getExpenseCount(expenses) {
     return expenses.length;
 }
+function getMonthlyCategorySummary(expenses, month, year) {
+    return getMonthlyExpenses(expenses, month, year)
+        .reduce((summary, expense) => {
+            const category = expense.category;
+            summary[category] = (summary[category] || 0) + Number(expense.amount);
+            return summary;
+        }, {});
+}
+
+function getExpenseBudgetPercentage(expenses, budget) {
+    if (Number(budget) <= 0) return 0;
+
+    return Number((
+        calculateTotalExpenses(expenses) / Number(budget) * 100
+    ).toFixed(2));
+}
+
+function getExpensesSortedByAmount(expenses) {
+    return [...expenses].sort(
+        (a, b) => Number(b.amount) - Number(a.amount)
+    );
+}
