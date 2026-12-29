@@ -215,3 +215,27 @@ function getExpenseReport(expenses) {
         categories: calculateCategoryExpenses(expenses)
     };
 }
+function getExpensesByAmountRange(expenses, minimum, maximum) {
+    return expenses.filter(e =>
+        Number(e.amount) >= minimum &&
+        Number(e.amount) <= maximum
+    );
+}
+
+function getExpenseFrequency(expenses) {
+    return expenses.reduce((result, expense) => {
+        const date = new Date(expense.date).toDateString();
+        result[date] = (result[date] || 0) + 1;
+        return result;
+    }, {});
+}
+
+function getCategoryAverage(expenses, category) {
+    const filtered = getExpensesByCategory(expenses, category);
+
+    if (!filtered.length) return 0;
+
+    return Number((
+        calculateTotalExpenses(filtered) / filtered.length
+    ).toFixed(2));
+}
