@@ -1,0 +1,16 @@
+﻿[
+  {
+    "id": 1,
+    "title": "Groceries",
+    "amount": 850,
+    "category": "Food",
+    "date": "2026-12-01"
+  },
+  {
+    "id": 2,
+    "title": "Transport",
+    "amount": 200,
+    "category": "Travel",
+    "date": "2026-12-02"
+  }
+]
