@@ -119,3 +119,28 @@ function getExpenseCountByCategory(expenses) {
 function getExpensesWithinBudget(expenses, budget) {
     return calculateTotalExpenses(expenses) <= Number(budget);
 }
+function getCategoryPercentage(expenses, category) {
+    const total = calculateTotalExpenses(expenses);
+    if (!total) return 0;
+
+    const amount = calculateTotalExpenses(
+        getExpensesByCategory(expenses, category)
+    );
+
+    return Number((amount / total * 100).toFixed(2));
+}
+
+function getExpenseRange(expenses) {
+    if (!expenses.length) return { minimum: 0, maximum: 0 };
+
+    const amounts = expenses.map(e => Number(e.amount));
+
+    return {
+        minimum: Math.min(...amounts),
+        maximum: Math.max(...amounts)
+    };
+}
+
+function getExpenseCount(expenses) {
+    return expenses.length;
+}
