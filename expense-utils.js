@@ -166,3 +166,22 @@ function getExpensesSortedByAmount(expenses) {
         (a, b) => Number(b.amount) - Number(a.amount)
     );
 }
+function exportExpenseSummary(expenses) {
+    return {
+        generatedAt: new Date().toISOString(),
+        totalTransactions: expenses.length,
+        totalSpent: calculateTotalExpenses(expenses),
+        categoryBreakdown: calculateCategoryExpenses(expenses)
+    };
+}
+
+function getExpensesWithoutCategory(expenses) {
+    return expenses.filter(e => !e.category);
+}
+
+function getExpensePercentage(expense, expenses) {
+    const total = calculateTotalExpenses(expenses);
+    return total > 0
+        ? Number((Number(expense.amount) / total * 100).toFixed(2))
+        : 0;
+}
