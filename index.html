@@ -15,7 +15,7 @@
 
     <main>
         <section class="summary">
-            <h2>My Balance</h2>
+            <h2>Total Expenses</h2>
             <h3 id="balance">₹0</h3>
         </section>
 
@@ -23,7 +23,20 @@
             <h2>Add New Expense</h2>
             <input type="text" id="expense-name" placeholder="Expense name">
             <input type="number" id="expense-amount" placeholder="Amount">
+            <select id="expense-category">
+                <option value="Food">Food</option>
+                <option value="Travel">Travel</option>
+                <option value="Education">Education</option>
+                <option value="Shopping">Shopping</option>
+                <option value="Other">Other</option>
+            </select>
+            <input type="date" id="expense-date">
             <button id="add-expense">Add Expense</button>
+        </section>
+
+        <section>
+            <h2>Search Expenses</h2>
+            <input type="text" id="search" placeholder="Search by expense name">
         </section>
 
         <section class="expense-list">
